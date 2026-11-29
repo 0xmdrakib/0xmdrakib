@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -61,8 +60,10 @@ for (const host of ["rakibhq.xyz", "www.rakibhq.xyz"]) {
   ), `Missing permanent redirect for ${host}`);
 }
 
-// Preserve the profile README apart from the user's approved AgentDomain source URL migration.
-const profileBaseline = execFileSync("git", ["show", "HEAD:README.md"], { encoding: "utf8" }).replace(/\r\n/g, "\n");
-const approvedProfile = profileBaseline.replaceAll("https://github.com/0xmdrakib/AgentDomain", "https://github.com/Talvono/AgentDomain");
-assert.equal(read("README.md").replace(/\r\n/g, "\n"), approvedProfile, "Only the approved AgentDomain source link may change in the profile README");
-console.log("Integration checks passed: both production entries, assets, navigation, canonical URLs, redirect configuration, and protected README.");
+const profile = read("README.md");
+assert.doesNotMatch(profile, /agentdomain/i, "Removed project still listed in the profile README");
+assert.doesNotMatch(profile, /href="https:\/\/(?:www\.)?rakibhq\.xyz\/?"/i, "The profile should use the main website URL");
+for (const [, image] of profile.matchAll(/<img\s+src="(\.\/[^"]+)"/g)) {
+  assert.ok(existsSync(resolve(image)), `The profile README references a missing image: ${image}`);
+}
+console.log("Integration checks passed: both production entries, assets, navigation, canonical URLs, redirects, and README images.");

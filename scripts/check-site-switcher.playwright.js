@@ -65,13 +65,13 @@ async (page) => {
   await page.locator('.hero-actions a[href="#ecosystem"]').click();
   await page.waitForURL('**/hq/#ecosystem');
   await page.waitForFunction(()=>{const y=document.getElementById('ecosystem').getBoundingClientRect().top;return Math.abs(y-parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop))<1;});
-  await page.getByRole('searchbox').fill('AgentDomain');
+  await page.getByRole('searchbox').fill('NexoraSwap');
   expect(await page.locator('.registry-row').count()===1,'Search failed');
   const registryScroll=await page.evaluate(()=>scrollY);
   await select(0,'personal');
   await page.goBack();
   await page.waitForFunction(()=>document.documentElement.dataset.site==='hq');
-  expect(await page.getByRole('searchbox').inputValue()==='AgentDomain','Registry search was lost');
+  expect(await page.getByRole('searchbox').inputValue()==='NexoraSwap','Registry search was lost');
   const restoredScroll=await page.evaluate(()=>scrollY);
   expect(Math.abs(restoredScroll-registryScroll)<=1,`Back did not restore scroll: ${restoredScroll} vs ${registryScroll}`);
   await page.goForward();

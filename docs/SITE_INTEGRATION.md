@@ -1,9 +1,8 @@
 # Personal website and RakibHQ
 
 The `0xmdrakib` repository remains the main codebase. Its root `README.md` is
-the GitHub profile README. Its design and content are protected; the user-approved
-AgentDomain source URL update to `https://github.com/Talvono/AgentDomain` is the
-only permitted README change during this integration.
+the GitHub profile README. Preserve its design and content when making changes
+requested by the owner.
 The Personal Web README is not imported. The original Personal Web folder was
 used as a source reference; neither that folder nor its GitHub repository is
 required to build or run the merged site. The imported code and assets live in
@@ -86,7 +85,8 @@ npx --yes --package @playwright/cli playwright-cli -s=site-switcher close
 
 The homepage's “What I’ve Built” showcase is in
 `src/personal/FeaturedProjects.tsx`. It uses the same `src/data/projects.ts`
-records as HQ and displays up to seven projects, with the current three shown.
+records as HQ and displays up to seven projects. Both sites currently show
+NexoraSwap and AtlasAssistant.
 The hero's Explore Projects link opens this section; View All appears above and
 at the lower right of the projects and switches to `/hq/`
 without reloading. Product and source links open their real destinations in a
@@ -118,5 +118,5 @@ npx --yes --package @playwright/cli playwright-cli -s=showcase close
 319, 390, 497, 547, 768, 900 and 980 pixels and the preserved split layout above
 980 pixels, including short, tall and landscape viewport heights. It verifies
 exact centering, circular proportions, animation/reduced-motion behavior, unobstructed
-hero buttons, the lower View All alignment, and the current AgentDomain tagline
-and source URL on both pages. Run it with the same `run-code --filename` command.
+hero buttons and the lower View All alignment. Run it with the same
+`run-code --filename` command.

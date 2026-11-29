@@ -23,7 +23,8 @@ async (page) => {
     expect(previewMeta.length === 3 && previewMeta.every(url => url === previewUrl), `Stale social preview after selecting ${site}`);
   };
   const results = [];
-  for (const width of [319, 320, 360, 390, 524, 548, 700, 768, 900, 901, 1024, 1304, 1440]) {
+  const projectNames = ['NexoraSwap', 'AtlasAssistant'];
+  for (const width of [319, 320, 360, 390, 420, 421, 524, 548, 700, 768, 900, 901, 937, 1024, 1105, 1180, 1181, 1304, 1440]) {
     await page.setViewportSize({ width, height: 884 });
     const sizes = {};
     for (const site of ['personal', 'hq']) {
@@ -31,21 +32,49 @@ async (page) => {
       await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
       const header = await page.locator('#nav').evaluate(nav => {
         const rect = el => { const { x, y, width, height, right, bottom } = el.getBoundingClientRect(); return { x, y, width, height, right, bottom }; };
-        const brand = nav.querySelector(`[data-${document.documentElement.dataset.site === 'hq' ? 'hq' : 'personal'}-ui]`);
+        const site = document.documentElement.dataset.site;
+        const brand = nav.querySelector(`.nav-brand[data-${site}-ui]`);
+        const mark = brand.querySelector('img');
+        const wordmark = brand.querySelector('span');
+        const font = getComputedStyle(wordmark);
         const switcher = nav.querySelector('.site-switcher');
-        const action = nav.querySelector(document.documentElement.dataset.site === 'hq' ? '.header-github' : '.nav-cta');
-        return { nav: rect(nav), brand: rect(brand), switcher: rect(switcher), action: rect(action), tabs: [...switcher.querySelectorAll('a')].map(rect), icons: [...switcher.querySelectorAll('svg')].every(el => getComputedStyle(el).display !== 'none'), iconCenters: [...switcher.querySelectorAll('a')].map(link => { const a=link.getBoundingClientRect(),s=link.querySelector('svg').getBoundingClientRect(); return Math.max(Math.abs(a.x+a.width/2-s.x-s.width/2),Math.abs(a.y+a.height/2-s.y-s.height/2)); }), indicator: rect(switcher.querySelector('.site-switcher-indicator')), selected: rect(switcher.querySelector('[aria-current="page"]')), frameBorder:getComputedStyle(switcher,'::before').borderTopStyle,frameBackground:getComputedStyle(switcher,'::before').backgroundColor,headerDivider:getComputedStyle(nav).boxShadow };
+        const action = nav.querySelector(`.nav-action[data-${site}-ui]`);
+        const actionIcon = action.querySelector('.nav-action-icon');
+        const actionLabel = action.querySelector('.nav-action-label');
+        const frame = getComputedStyle(action, '::before');
+        const shared = {
+          nav: rect(nav), brandMark: rect(mark), wordmark: rect(wordmark),
+          logo: mark.getAttribute('src'), logoLoaded: mark.complete && mark.naturalWidth > 0,
+          logoCorner: getComputedStyle(mark).borderTopLeftRadius,
+          brandFont: [font.fontFamily, font.fontSize, font.fontWeight, font.lineHeight, font.letterSpacing],
+          action: rect(action), actionIcon: rect(actionIcon), actionLabel: rect(actionLabel),
+          actionIconVisible: getComputedStyle(actionIcon).display !== 'none',
+          actionLabelVisible: getComputedStyle(actionLabel).display !== 'none',
+          actionFrame: [frame.top, frame.left, frame.borderTopWidth, frame.borderTopLeftRadius],
+          actionHref: action.getAttribute('href'),
+          switcher: rect(switcher)
+        };
+        return { ...shared, brand: rect(brand), tabs: [...switcher.querySelectorAll('a')].map(rect), icons: [...switcher.querySelectorAll('svg')].every(el => getComputedStyle(el).display !== 'none'), iconCenters: [...switcher.querySelectorAll('a')].map(link => { const a=link.getBoundingClientRect(),s=link.querySelector('svg').getBoundingClientRect(); return Math.max(Math.abs(a.x+a.width/2-s.x-s.width/2),Math.abs(a.y+a.height/2-s.y-s.height/2)); }), indicator: rect(switcher.querySelector('.site-switcher-indicator')), selected: rect(switcher.querySelector('[aria-current="page"]')), frameBorder:getComputedStyle(switcher,'::before').borderTopStyle,frameBackground:getComputedStyle(switcher,'::before').backgroundColor,headerDivider:getComputedStyle(nav).boxShadow };
       });
       const navHeight=width<=900?64:72;
       expect(header.nav.height === navHeight, `Wrong header height: ${site} ${width}`);
       expect(header.brand.right + 3 <= header.switcher.x && header.switcher.right + 3 <= header.action.x, `Header controls overlap: ${site} ${width} ${JSON.stringify(header)}`);
       expect(Math.abs(header.brand.y + header.brand.height / 2 - navHeight/2) <= 1 && Math.abs(header.action.y + header.action.height / 2 - navHeight/2) <= 1, `Header controls misaligned: ${site} ${width}`);
       expect(header.icons === (width <= 900), `Wrong compact icon mode: ${site} ${width}`);
+      expect(header.logoLoaded, `Header logo failed to load: ${site} ${width}`);
+      expect(header.logoCorner === '0px', `Header logo lost its square corners: ${site} ${width}`);
+      expect(header.actionIconVisible === (site === 'hq' || width <= 900) && header.actionLabelVisible === (width > 900), `Wrong action presentation: ${site} ${width}`);
+      if (site === 'hq' && width > 900) {
+        const { action, actionIcon, actionLabel } = header;
+        expect(actionIcon.width === 17 && actionIcon.x >= action.x && actionIcon.right < actionLabel.x && actionLabel.right <= action.right, `GitHub icon and label do not fit side by side at ${width}`);
+      }
+      expect(header.actionHref === (site === 'hq' ? 'https://github.com/0xmdrakib' : '#contact'), `Wrong action destination: ${site}`);
       if (width <= 900) {
         expect(header.tabs.every(tab => tab.width >= 44 && tab.height >= 44), `Small tab touch target: ${site} ${width}`);
         expect(header.iconCenters.every(error=>error<.05), `Icon not centered: ${site} ${width}`);
         expect(Math.abs(header.indicator.x+header.indicator.width/2-header.selected.x-header.selected.width/2)<.05 && Math.abs(header.indicator.y+header.indicator.height/2-header.selected.y-header.selected.height/2)<.05, `Active pill not centered: ${site} ${width}`);
         expect(Math.abs(header.action.x-header.switcher.right-8)<.05, `Unnecessary space between mobile controls: ${site} ${width}`);
+        expect(header.action.width === 44 && header.action.height === 44 && header.actionIcon.width === 17 && header.actionIcon.height === 17, `Unexpected mobile action dimensions: ${site} ${width}`);
         expect(header.brand.right+16<=header.switcher.x, `Insufficient room after name: ${site} ${width}`);
         expect(header.frameBorder==='solid'&&header.frameBackground!=='rgba(0, 0, 0, 0)', `Missing capsule frame: ${site} ${width}`);
         expect(header.headerDivider!=='none', `Missing mobile header divider before scrolling: ${site} ${width}`);
@@ -59,7 +88,7 @@ async (page) => {
       });
       expect(Math.abs(capsuleEdges.top-capsuleEdges.side)<.05&&Math.abs(capsuleEdges.top-capsuleEdges.bottom)<.05,`Capsule rounding is not concentric: ${site} ${width} ${JSON.stringify(capsuleEdges)}`);
       if(site==='hq') expect(await page.locator('.hero-actions .action--primary .lucide-arrow-right').count()===1,'HQ Explore projects must use a right arrow');
-      sizes[site] = header.switcher;
+      sizes[site] = header;
       await page.screenshot({ path: `output/playwright/work-${site}-header-${width}.png` });
       const panel = page.locator(`[data-site-panel="${site}"]`);
       const footer = panel.locator('footer');
@@ -79,7 +108,7 @@ async (page) => {
       if (site === 'personal') {
         await page.locator('#projects').scrollIntoViewIfNeeded();
         await page.locator('#projects img').evaluateAll(images => Promise.all(images.map(img => img.decode())));
-        expect(await page.locator('.work-card').count() === 3, 'Expected only the three real projects');
+        expect(JSON.stringify(await page.locator('.work-card h3').allTextContents()) === JSON.stringify(projectNames), 'Wrong Personal projects');
         expect(await page.locator('#selected-work-title').innerText() === 'What I’ve Built', 'Wrong showcase title');
         expect(await page.locator('.work-view-all').count() === 2, 'Expected a View All action above and below projects');
         expect((await page.locator('.work-view-all').evaluateAll(links=>links.map(link=>link.getAttribute('href')))).every(href=>href==='/hq/'), 'Wrong View All destination');
@@ -92,9 +121,25 @@ async (page) => {
         expect(projectLayout.overflow <= 0 && !projectLayout.bad.length && projectLayout.images, `Project layout failed ${width}: ${JSON.stringify(projectLayout)}`);
         expect(projectLayout.columns === (width <= 700 ? 1 : 2), `Wrong project grid at ${width}`);
         if ([320, 390, 768, 1304].includes(width)) await page.locator('#projects').screenshot({ path: `output/playwright/work-showcase-${width}.png` });
+      } else {
+        expect(JSON.stringify(await page.locator('.registry-row h3').allTextContents()) === JSON.stringify(projectNames), 'Wrong HQ projects');
+        expect(await page.getByRole('button', { name: 'Agent Infrastructure', exact: true }).count() === 0, 'Empty category still appears');
+        if ([319, 390, 768, 937, 1304].includes(width)) {
+          await page.locator('.registry-tools').scrollIntoViewIfNeeded();
+          await page.screenshot({ path: `output/playwright/work-registry-${width}.png` });
+        }
       }
     }
-    expect(['x', 'y', 'width', 'height'].every(key => Math.abs(sizes.personal[key] - sizes.hq[key]) < .02), `Switcher moved at ${width}`);
+    const { personal, hq } = sizes;
+    const sharedParts = ['nav', 'brandMark', 'switcher', 'action', 'wordmark'];
+    if (width <= 900) sharedParts.push('actionIcon');
+    for (const part of sharedParts) {
+      const bounds = part === 'wordmark' ? ['x', 'y', 'height'] : ['x', 'y', 'width', 'height'];
+      expect(bounds.every(key => Math.abs(personal[part][key] - hq[part][key]) < .02), `${part} shifted at ${width}`);
+    }
+    expect(personal.logo === hq.logo, `Different logo asset at ${width}`);
+    expect(personal.brandFont.join('|') === hq.brandFont.join('|'), `Different wordmark typography at ${width}`);
+    expect(personal.actionFrame.join('|') === hq.actionFrame.join('|'), `Different action frame at ${width}`);
     expect(Math.abs(sizes.personalFooter.height - sizes.hqFooter.height) <= 2, `Footer sizes diverged at ${width}: ${JSON.stringify(sizes)}`);
     results.push({ width, headerRows: 1, footerPadding: sizes.hqFooter.left, footerHeight: sizes.hqFooter.height, overflow: sizes.hqFooter.overflow });
   }
@@ -114,6 +159,16 @@ async (page) => {
   await page.locator('.work-view-all--bottom').click();
   await page.waitForURL('**/hq/');
   await page.waitForFunction(()=>document.documentElement.dataset.site==='hq');
+  const registry = page.locator('#ecosystem');
+  await registry.getByRole('button', { name: 'Onchain', exact: true }).click();
+  expect(await registry.locator('.registry-row h3').allTextContents().then(names => names.join()) === 'NexoraSwap', 'Onchain filter failed');
+  await registry.getByRole('button', { name: 'AI', exact: true }).click();
+  expect(await registry.locator('.registry-row h3').allTextContents().then(names => names.join()) === 'AtlasAssistant', 'AI filter failed');
+  await registry.getByRole('button', { name: 'All', exact: true }).click();
+  await registry.getByRole('searchbox').fill('AgentDomain');
+  expect(await registry.getByText('No project matches this view.').isVisible(), 'Search found a removed project');
+  await registry.getByRole('button', { name: 'Reset registry' }).click();
+  expect(await registry.locator('.registry-row').count() === 2, 'Registry reset failed');
   await page.goBack();
   await page.waitForURL('**/#projects');
   await page.locator('#nav').getByRole('link', { name: 'Contact me', exact: true }).click();

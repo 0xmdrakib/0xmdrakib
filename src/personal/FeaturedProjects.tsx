@@ -57,7 +57,7 @@ export default function FeaturedProjects() {
         <div>
           <span className="work-eyebrow">Selected projects</span>
           <h2 className="sec-h" id="selected-work-title">What I’ve <em>Built</em></h2>
-          <p className="sec-sub">Independent products, from agent infrastructure to applied AI.</p>
+          <p className="sec-sub">Independent products for onchain execution and applied AI.</p>
         </div>
         <a className="work-view-all" href="/hq/">View All <ArrowRight size={17} aria-hidden="true" /></a>
       </div>

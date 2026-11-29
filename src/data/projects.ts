@@ -21,32 +21,6 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    name: "AgentDomain",
-    slug: "agentdomain",
-    category: "Agent Infrastructure",
-    status: "Flagship",
-    index: "01",
-    tagline: "Agent-native identity and communications infrastructure",
-    description:
-      "A complete identity stack that gives autonomous agents a domain, DNS, email, SSL, onchain names, an AgentID NFT, and renewal automation through one registration flow.",
-    value:
-      "AgentDomain replaces a fragmented, manual setup process with one programmable identity layer that agents can own and operate.",
-    repoUrl: "https://github.com/Talvono/AgentDomain",
-    liveUrl: "https://agentdomain.app",
-    stack: ["Next.js", "TypeScript", "Base", "ENS", "x402", "MCP"],
-    capabilities: [
-      "Domain + managed DNS",
-      "Agent email + SSL",
-      "Basename + ENS",
-      "AgentID NFT",
-      "SDK + MCP server",
-      "Autonomous renewals",
-    ],
-    featured: true,
-    accent: "acid",
-    image: "/projects/agentdomain-social-card.png",
-  },
-  {
     name: "NexoraSwap",
     slug: "nexoraswap",
     category: "Onchain",
@@ -96,11 +70,8 @@ export const projects: Project[] = [
   },
 ];
 
-export const projectCategories = [
+export type ProjectFilter = "All" | ProjectCategory;
+export const projectCategories: ProjectFilter[] = [
   "All",
-  "Agent Infrastructure",
-  "Onchain",
-  "AI",
-] as const;
-
-export type ProjectFilter = (typeof projectCategories)[number];
+  ...new Set(projects.map((project) => project.category)),
+];

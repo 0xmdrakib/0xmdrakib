@@ -29,8 +29,7 @@ $colors = @{
 }
 
 $logoPath = Join-Path $repoRoot "public\brand\rakibhq-logo-512.png"
-$artworkPath = Join-Path $repoRoot "public\brand\rakibhq-hero-artwork.png"
-$agentDomainPath = Join-Path $repoRoot "public\projects\agentdomain-social-card.png"
+$artworkPath = Join-Path $repoRoot "public\brand\rakibhq-hero-artwork-v2.png"
 $nexoraPath = Join-Path $repoRoot "public\projects\nexoraswap-icon.png"
 $atlasPath = Join-Path $repoRoot "public\projects\atlasassistant-icon.png"
 
@@ -264,13 +263,13 @@ function Draw-Brand {
   $brandFont = New-DisplayFont -Size 24 -Style ([System.Drawing.FontStyle]::Bold)
   Draw-Text `
     -Graphics $Graphics `
-    -Text "RakibHQ" `
+    -Text "Personal / RakibHQ" `
     -Font $brandFont `
     -Color $TextColor `
     -Rectangle ([System.Drawing.RectangleF]::new(
       $X + $LogoSize + 14,
       $Y,
-      220,
+      280,
       $LogoSize
     )) `
     -LineAlignment ([System.Drawing.StringAlignment]::Center)
@@ -333,7 +332,7 @@ Draw-Brand -Graphics $g -X 64 -Y 48
 $mono = New-MonoFont -Size 15
 Draw-Text `
   -Graphics $g `
-  -Text "MD. RAKIB / INDEPENDENT PRODUCT BUILDER" `
+  -Text "INDEPENDENT PRODUCT BUILDER" `
   -Font $mono `
   -Color $colors.Muted `
   -Rectangle ([System.Drawing.RectangleF]::new(64, 138, 500, 28))
@@ -343,7 +342,7 @@ $g.FillEllipse($successBrush, 498, 144, 9, 9)
 $successBrush.Dispose()
 Draw-Text `
   -Graphics $g `
-  -Text "KHULNA / BUILDING GLOBALLY" `
+  -Text "KHULNA, BANGLADESH" `
   -Font $mono `
   -Color $colors.Muted `
   -Rectangle ([System.Drawing.RectangleF]::new(520, 138, 350, 28))
@@ -356,7 +355,7 @@ $mono.Dispose()
 $titleFont = New-DisplayFont -Size 126 -Family "Segoe UI Light"
 Draw-Text `
   -Graphics $g `
-  -Text "RakibHQ" `
+  -Text "Md. Rakib" `
   -Font $titleFont `
   -Color $colors.Primary `
   -Rectangle ([System.Drawing.RectangleF]::new(54, 214, 700, 160))
@@ -365,7 +364,7 @@ $titleFont.Dispose()
 $ledeFont = New-DisplayFont -Size 27
 Draw-Text `
   -Graphics $g `
-  -Text "The product headquarters for autonomous agent infrastructure,`nonchain execution, and AI-native tools." `
+  -Text "Personal portfolio and RakibHQ projects." `
   -Font $ledeFont `
   -Color $colors.Body `
   -Rectangle ([System.Drawing.RectangleF]::new(64, 397, 650, 100))
@@ -374,105 +373,13 @@ $ledeFont.Dispose()
 $linkFont = New-MonoFont -Size 15 -Style ([System.Drawing.FontStyle]::Bold)
 Draw-Text `
   -Graphics $g `
-  -Text "RAKIBHQ.XYZ  /  GITHUB.COM/0XMDRAKIB" `
+  -Text "MDRAKIB.XYZ" `
   -Font $linkFont `
   -Color $colors.Ink `
   -Rectangle ([System.Drawing.RectangleF]::new(64, 542, 650, 36))
 $linkFont.Dispose()
 
 Save-ReadmeCanvas -Canvas $hero -FileName "rakibhq-profile-hero.png"
-
-# Flagship project
-$flagship = New-ReadmeCanvas -Width 1400 -Height 720 -Background $colors.Ink
-$g = $flagship.Graphics
-
-$orangeBrush = [System.Drawing.SolidBrush]::new($colors.Primary)
-$g.FillEllipse($orangeBrush, 64, 62, 11, 11)
-$orangeBrush.Dispose()
-
-$mono = New-MonoFont -Size 15 -Style ([System.Drawing.FontStyle]::Bold)
-Draw-Text `
-  -Graphics $g `
-  -Text "01 / FLAGSHIP SYSTEM / AGENT IDENTITY INFRASTRUCTURE" `
-  -Font $mono `
-  -Color $colors.MutedSoft `
-  -Rectangle ([System.Drawing.RectangleF]::new(92, 54, 650, 36))
-$mono.Dispose()
-
-$flagshipTitle = New-DisplayFont -Size 88 -Family "Segoe UI Light"
-Draw-Text `
-  -Graphics $g `
-  -Text "AgentDomain" `
-  -Font $flagshipTitle `
-  -Color $colors.Canvas `
-  -Rectangle ([System.Drawing.RectangleF]::new(58, 118, 640, 118))
-$flagshipTitle.Dispose()
-
-$flagshipTagline = New-DisplayFont -Size 31
-Draw-Text `
-  -Graphics $g `
-  -Text "Identity infrastructure for`nthe agentic internet." `
-  -Font $flagshipTagline `
-  -Color $colors.Canvas `
-  -Rectangle ([System.Drawing.RectangleF]::new(64, 258, 540, 100))
-$flagshipTagline.Dispose()
-
-$flagshipBody = New-DisplayFont -Size 22
-Draw-Text `
-  -Graphics $g `
-  -Text "One programmable registration flow for domains,`nmanaged DNS, email, SSL, onchain names, AgentID,`nand autonomous renewals." `
-  -Font $flagshipBody `
-  -Color ([System.Drawing.ColorTranslator]::FromHtml("#D3D1C9")) `
-  -Rectangle ([System.Drawing.RectangleF]::new(64, 382, 600, 130))
-$flagshipBody.Dispose()
-
-Draw-Tag -Graphics $g -Text "DOMAIN + DNS" -X 64 -Y 550 -Width 132 -Background $colors.Primary -Foreground $colors.OnPrimary
-Draw-Tag -Graphics $g -Text "EMAIL + SSL" -X 210 -Y 550 -Width 124 -Background ([System.Drawing.ColorTranslator]::FromHtml("#3A3933")) -Foreground $colors.Canvas
-Draw-Tag -Graphics $g -Text "ENS + BASE" -X 348 -Y 550 -Width 116 -Background ([System.Drawing.ColorTranslator]::FromHtml("#3A3933")) -Foreground $colors.Canvas
-Draw-Tag -Graphics $g -Text "AGENTID + MCP" -X 478 -Y 550 -Width 146 -Background ([System.Drawing.ColorTranslator]::FromHtml("#3A3933")) -Foreground $colors.Canvas
-
-$linkFont = New-MonoFont -Size 15 -Style ([System.Drawing.FontStyle]::Bold)
-Draw-Text `
-  -Graphics $g `
-  -Text "AGENTDOMAIN.APP  /  VISIT FLAGSHIP" `
-  -Font $linkFont `
-  -Color $colors.Primary `
-  -Rectangle ([System.Drawing.RectangleF]::new(64, 630, 320, 34))
-$linkFont.Dispose()
-
-$previewCard = [System.Drawing.RectangleF]::new(726, 132, 610, 414)
-$previewBrush = [System.Drawing.SolidBrush]::new($colors.Card)
-Fill-RoundedRectangle -Graphics $g -Brush $previewBrush -Rectangle $previewCard -Radius 12
-$previewBrush.Dispose()
-
-Draw-ImageContain `
-  -Graphics $g `
-  -Path $agentDomainPath `
-  -Rectangle ([System.Drawing.RectangleF]::new(744, 151, 574, 377))
-
-$whyPen = [System.Drawing.Pen]::new($colors.Primary, 3)
-$g.DrawLine($whyPen, 726, 596, 726, 660)
-$whyPen.Dispose()
-
-$whyLabel = New-MonoFont -Size 13 -Style ([System.Drawing.FontStyle]::Bold)
-Draw-Text `
-  -Graphics $g `
-  -Text "WHY IT MATTERS" `
-  -Font $whyLabel `
-  -Color $colors.MutedSoft `
-  -Rectangle ([System.Drawing.RectangleF]::new(750, 588, 240, 28))
-$whyLabel.Dispose()
-
-$whyBody = New-DisplayFont -Size 19
-Draw-Text `
-  -Graphics $g `
-  -Text "Replaces a fragmented manual setup with one identity layer`nthat autonomous agents can own and operate." `
-  -Font $whyBody `
-  -Color $colors.Canvas `
-  -Rectangle ([System.Drawing.RectangleF]::new(750, 620, 570, 62))
-$whyBody.Dispose()
-
-Save-ReadmeCanvas -Canvas $flagship -FileName "agentdomain-flagship.png"
 
 function New-ProjectCard {
   param(
@@ -617,7 +524,7 @@ $closingTitle.Dispose()
 $closingMono = New-MonoFont -Size 15
 Draw-Text `
   -Graphics $g `
-  -Text "KHULNA, BANGLADESH  /  RAKIBHQ.XYZ  /  @0XMDRAKIB" `
+  -Text "MDRAKIB.XYZ" `
   -Font $closingMono `
   -Color $colors.Muted `
   -Rectangle ([System.Drawing.RectangleF]::new(64, 230, 800, 34))

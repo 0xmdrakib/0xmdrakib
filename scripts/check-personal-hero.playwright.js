@@ -9,8 +9,6 @@ async page => {
   const documents=[];
   page.on('request',request=>{if(request.isNavigationRequest()&&request.resourceType()==='document')documents.push(request.url());});
   const results=[];
-  const tagline='Agent-native identity and communications infrastructure';
-  const repo='https://github.com/Talvono/AgentDomain';
   for(const [width,height] of [[319,568],[390,844],[497,884],[547,884],[390,1180],[768,1024],[844,390],[900,700],[980,884],[981,884],[1304,884],[1440,1080],[1920,1080],[1304,600]]) {
     await page.setViewportSize({width,height});
     await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
@@ -29,9 +27,6 @@ async page => {
     await page.screenshot({path:`output/playwright/centered-solar-final-${width}x${height}.png`});
     await page.locator('.hero-btns .btn-p').scrollIntoViewIfNeeded();
     expect(await page.locator('.hero-btns .btn-p').evaluate(button=>{const b=button.getBoundingClientRect();return document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)?.closest('.btn-p')===button;}),'The artwork blocks the hero button');
-    const personalCard=page.locator('.work-card--agentdomain');
-    expect(await personalCard.locator('.work-tagline').innerText()===tagline,'Personal tagline is stale');
-    expect(await personalCard.locator('.work-source').getAttribute('href')===repo,'Personal source link is stale');
     await page.locator('.work-colophon').scrollIntoViewIfNeeded();
     await page.waitForTimeout(900);
     const colophon=await page.locator('.work-colophon').evaluate(el=>{
@@ -42,14 +37,11 @@ async page => {
     await page.locator('.work-colophon').screenshot({path:`output/playwright/projects-bottom-final-${width}.png`});
     await page.locator('.work-view-all--bottom').click();
     await page.waitForFunction(()=>document.documentElement.dataset.site==='hq');
-    const hqCard=page.locator('.registry-row').filter({has:page.getByRole('heading',{name:'AgentDomain',exact:true})});
-    expect(await hqCard.locator('.registry-title p').innerText()===tagline,'HQ tagline is stale');
-    expect(await hqCard.getByRole('link',{name:'Open AgentDomain GitHub repository'}).getAttribute('href')===repo,'HQ source link is stale');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),'HQ overflow');
     await page.locator('#nav .site-switcher a[aria-label="Personal"]').click();
     await page.waitForFunction(()=>document.documentElement.dataset.site==='personal');
     await page.waitForTimeout(200);
-    results.push({width,height,mode:width<=980?'centered background':'split',centerX:layout.centerX,centerY:layout.centerY,overflow:layout.overflow,bottomViewAll:'passed',agentDomain:'updated on both pages'});
+    results.push({width,height,mode:width<=980?'centered background':'split',centerX:layout.centerX,centerY:layout.centerY,overflow:layout.overflow,bottomViewAll:'passed'});
   }
   for(const width of [390,1304]) {
     await page.setViewportSize({width,height:884});

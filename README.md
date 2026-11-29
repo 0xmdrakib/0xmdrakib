@@ -1,23 +1,16 @@
 <p align="center">
-  <a href="https://rakibhq.xyz">
-    <img src="./assets/readme/rakibhq-profile-hero.png" alt="RakibHQ — the product headquarters of Md. Rakib" width="100%">
+  <a href="https://mdrakib.xyz/">
+    <img src="./assets/readme/rakibhq-profile-hero.png" alt="Md. Rakib — personal portfolio and RakibHQ projects at mdrakib.xyz" width="100%">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://rakibhq.xyz"><strong>Explore RakibHQ</strong></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://mdrakib.xyz"><strong>Personal website</strong></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://x.com/0xmdrakib"><strong>Build log</strong></a>
+  <a href="https://mdrakib.xyz/"><strong>mdrakib.xyz</strong></a>
 </p>
 
 <p align="center">
-  I design and build complete products where
-  <strong>autonomous agents</strong>, <strong>onchain infrastructure</strong>,
-  and <strong>applied AI</strong> meet.
-  <br>
-  RakibHQ is the public headquarters for that work.
+  I build products for <strong>onchain execution</strong> and <strong>applied AI</strong>,
+  and share my work through RakibHQ.
 </p>
 
 <br>
@@ -51,47 +44,7 @@
 <br>
 
 <p>
-  <code>02 / FLAGSHIP SYSTEM</code>
-</p>
-
-<p>
-  <a href="https://agentdomain.app">
-    <img src="./assets/readme/agentdomain-flagship.png" alt="AgentDomain — identity infrastructure for the agentic internet" width="100%">
-  </a>
-</p>
-
-<table>
-  <tr>
-    <td width="60%" valign="top">
-      <h3>One identity layer for autonomous agents.</h3>
-      <p>
-        AgentDomain turns a fragmented setup process into one programmable flow:
-        domain registration, managed DNS, agent email, SSL, Basename, optional ENS,
-        AgentID NFT issuance, SDK and MCP access, plus autonomous renewal support.
-      </p>
-    </td>
-    <td width="40%" valign="top">
-      <p><strong>Core capabilities</strong></p>
-      <p>
-        <code>DOMAIN + DNS</code><br>
-        <code>EMAIL + SSL</code><br>
-        <code>ENS + BASENAME</code><br>
-        <code>AGENTID + MCP</code>
-      </p>
-    </td>
-  </tr>
-</table>
-
-<p>
-  <a href="https://agentdomain.app"><strong>Visit AgentDomain ↗</strong></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/Talvono/AgentDomain"><strong>View source ↗</strong></a>
-</p>
-
-<br>
-
-<p>
-  <code>03 / OTHER PROJECTS</code>
+  <code>02 / PROJECTS</code>
 </p>
 
 <p>
@@ -123,11 +76,11 @@
 <br>
 
 <p align="center">
-  <a href="https://rakibhq.xyz">
-    <img src="./assets/readme/rakibhq-profile-footer.png" alt="RakibHQ — building useful systems for the open internet from Khulna" width="100%">
+  <a href="https://mdrakib.xyz/">
+    <img src="./assets/readme/rakibhq-profile-footer.png" alt="Building useful systems for the open internet from Khulna, Bangladesh — mdrakib.xyz" width="100%">
   </a>
 </p>
 
 <p align="center">
-  <sub>© 2026 Md. Rakib · RakibHQ is the project headquarters · The personal website remains separate at mdrakib.xyz</sub>
+  <sub>© 2026 Md. Rakib</sub>
 </p>
