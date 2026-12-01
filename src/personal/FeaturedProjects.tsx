@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Github, LockKeyhole } from "lucide-react";
 import { projects, type Project } from "../data/projects";
 
 function ProjectCard({ project }: { project: Project }) {
@@ -40,9 +40,13 @@ function ProjectCard({ project }: { project: Project }) {
           <a href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`Visit ${project.name} product`}>
             Visit product <ArrowUpRight size={15} aria-hidden="true" />
           </a>
-          <a className="work-source" href={project.repoUrl} target="_blank" rel="noreferrer" aria-label={`View ${project.name} source on GitHub`}>
-            <Github size={15} aria-hidden="true" /> Source
-          </a>
+          {project.repoUrl ? (
+            <a className="work-source" href={project.repoUrl} target="_blank" rel="noreferrer" aria-label={`View ${project.name} source on GitHub`}>
+              <Github size={15} aria-hidden="true" /> Source
+            </a>
+          ) : (
+            <span className="work-source"><LockKeyhole size={15} aria-hidden="true" /> Private repository</span>
+          )}
         </div>
       </div>
     </article>
@@ -50,14 +54,14 @@ function ProjectCard({ project }: { project: Project }) {
 }
 
 export default function FeaturedProjects() {
-  const selected = projects.slice(0, 7);
+  const selected = projects.filter(project => project.showOnPersonal);
   return (
     <div className="mw">
       <div className="work-heading r">
         <div>
           <span className="work-eyebrow">Selected projects</span>
           <h2 className="sec-h" id="selected-work-title">What I’ve <em>Built</em></h2>
-          <p className="sec-sub">Independent products for onchain execution and applied AI.</p>
+          <p className="sec-sub">Independent products for typography, onchain execution, and applied AI.</p>
         </div>
         <a className="work-view-all" href="/hq/">View All <ArrowRight size={17} aria-hidden="true" /></a>
       </div>

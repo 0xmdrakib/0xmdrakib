@@ -23,7 +23,13 @@ async (page) => {
     expect(previewMeta.length === 3 && previewMeta.every(url => url === previewUrl), `Stale social preview after selecting ${site}`);
   };
   const results = [];
-  const projectNames = ['NexoraSwap', 'AtlasAssistant'];
+  const projectNames = ['VibeFont', 'NexoraSwap', 'AtlasAssistant'];
+  const expectPrivateVibeFont = async (card, site) => {
+    expect(await card.getByText('Private repository', { exact: true }).isVisible(), `Private source label missing on ${site}`);
+    const links = await card.getByRole('link').evaluateAll(anchors => anchors.map(anchor => anchor.href));
+    expect(links.length === (site === 'personal' ? 2 : 1) && links.every(url => url === 'https://vibefont.dev/'),
+      `Unexpected link on the VibeFont card in ${site}`);
+  };
   for (const width of [319, 320, 360, 390, 420, 421, 524, 548, 700, 768, 900, 901, 937, 1024, 1105, 1180, 1181, 1304, 1440]) {
     await page.setViewportSize({ width, height: 884 });
     const sizes = {};
@@ -109,6 +115,7 @@ async (page) => {
         await page.locator('#projects').scrollIntoViewIfNeeded();
         await page.locator('#projects img').evaluateAll(images => Promise.all(images.map(img => img.decode())));
         expect(JSON.stringify(await page.locator('.work-card h3').allTextContents()) === JSON.stringify(projectNames), 'Wrong Personal projects');
+        await expectPrivateVibeFont(page.locator('.work-card').first(), 'personal');
         expect(await page.locator('#selected-work-title').innerText() === 'What I’ve Built', 'Wrong showcase title');
         expect(await page.locator('.work-view-all').count() === 2, 'Expected a View All action above and below projects');
         expect((await page.locator('.work-view-all').evaluateAll(links=>links.map(link=>link.getAttribute('href')))).every(href=>href==='/hq/'), 'Wrong View All destination');
@@ -123,6 +130,7 @@ async (page) => {
         if ([320, 390, 768, 1304].includes(width)) await page.locator('#projects').screenshot({ path: `output/playwright/work-showcase-${width}.png` });
       } else {
         expect(JSON.stringify(await page.locator('.registry-row h3').allTextContents()) === JSON.stringify(projectNames), 'Wrong HQ projects');
+        await expectPrivateVibeFont(page.locator('.registry-row').first(), 'hq');
         expect(await page.getByRole('button', { name: 'Agent Infrastructure', exact: true }).count() === 0, 'Empty category still appears');
         if ([319, 390, 768, 937, 1304].includes(width)) {
           await page.locator('.registry-tools').scrollIntoViewIfNeeded();
@@ -160,6 +168,8 @@ async (page) => {
   await page.waitForURL('**/hq/');
   await page.waitForFunction(()=>document.documentElement.dataset.site==='hq');
   const registry = page.locator('#ecosystem');
+  await registry.getByRole('button', { name: 'Typography', exact: true }).click();
+  expect(await registry.locator('.registry-row h3').allTextContents().then(names => names.join()) === 'VibeFont', 'Typography filter failed');
   await registry.getByRole('button', { name: 'Onchain', exact: true }).click();
   expect(await registry.locator('.registry-row h3').allTextContents().then(names => names.join()) === 'NexoraSwap', 'Onchain filter failed');
   await registry.getByRole('button', { name: 'AI', exact: true }).click();
@@ -168,7 +178,7 @@ async (page) => {
   await registry.getByRole('searchbox').fill('AgentDomain');
   expect(await registry.getByText('No project matches this view.').isVisible(), 'Search found a removed project');
   await registry.getByRole('button', { name: 'Reset registry' }).click();
-  expect(await registry.locator('.registry-row').count() === 2, 'Registry reset failed');
+  expect(await registry.locator('.registry-row').count() === projectNames.length, 'Registry reset failed');
   await page.goBack();
   await page.waitForURL('**/#projects');
   await page.locator('#nav').getByRole('link', { name: 'Contact me', exact: true }).click();

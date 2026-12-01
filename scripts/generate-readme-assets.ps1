@@ -30,6 +30,7 @@ $colors = @{
 
 $logoPath = Join-Path $repoRoot "public\brand\rakibhq-logo-512.png"
 $artworkPath = Join-Path $repoRoot "public\brand\rakibhq-hero-artwork-v2.png"
+$vibefontPath = Join-Path $repoRoot "public\projects\vibefont-icon.png"
 $nexoraPath = Join-Path $repoRoot "public\projects\nexoraswap-icon.png"
 $atlasPath = Join-Path $repoRoot "public\projects\atlasassistant-icon.png"
 
@@ -483,6 +484,17 @@ function New-ProjectCard {
 
   Save-ReadmeCanvas -Canvas $card -FileName $FileName
 }
+
+New-ProjectCard `
+  -FileName "vibefont-project.png" `
+  -Index "01" `
+  -Category "TYPOGRAPHY" `
+  -Name "VibeFont" `
+  -Tagline "Find the right font. Know why it works." `
+  -Description "A reviewed font library with real previews, language coverage, and implementation guides for designers, developers, and AI agents." `
+  -Tags @("Next.js", "TypeScript", "MCP") `
+  -Link "VIBEFONT.DEV  /  VISIT PRODUCT" `
+  -IconPath $vibefontPath
 
 New-ProjectCard `
   -FileName "nexoraswap-project.png" `

@@ -85,8 +85,9 @@ npx --yes --package @playwright/cli playwright-cli -s=site-switcher close
 
 The homepage's “What I’ve Built” showcase is in
 `src/personal/FeaturedProjects.tsx`. It uses the same `src/data/projects.ts`
-records as HQ and displays up to seven projects. Both sites currently show
-NexoraSwap and AtlasAssistant.
+records as HQ and shows the projects marked for the Personal showcase:
+VibeFont, NexoraSwap, and AtlasAssistant. New registry projects appear in HQ
+unless they are also selected for Personal.
 The hero's Explore Projects link opens this section; View All appears above and
 at the lower right of the projects and switches to `/hq/`
 without reloading. Product and source links open their real destinations in a

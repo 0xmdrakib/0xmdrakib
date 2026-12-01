@@ -5,6 +5,7 @@ import {
   Boxes,
   CircleDot,
   Github,
+  LockKeyhole,
   Search,
   Sparkles,
 } from "lucide-react";
@@ -162,13 +163,19 @@ function ProjectRow({ project }: { project: Project }) {
         >
           Visit product
         </ExternalAction>
-        <ExternalAction
-          href={project.repoUrl}
-          variant="secondary"
-          ariaLabel={`Open ${project.name} GitHub repository`}
-        >
-          Source
-        </ExternalAction>
+        {project.repoUrl ? (
+          <ExternalAction
+            href={project.repoUrl}
+            variant="secondary"
+            ariaLabel={`Open ${project.name} GitHub repository`}
+          >
+            Source
+          </ExternalAction>
+        ) : (
+          <span className="registry-source-private">
+            <LockKeyhole size={15} aria-hidden="true" /> Private repository
+          </span>
+        )}
       </div>
     </article>
   );

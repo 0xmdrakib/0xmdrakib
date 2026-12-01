@@ -544,7 +544,8 @@ footer{
 .work-stack{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin-top:auto;margin-bottom:22px;}
 .work-stack li{padding:3px 9px;border:1px solid var(--border);font-size:10px;letter-spacing:.04em;color:var(--muted);}
 .work-actions{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:10px;}
-.work-actions a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:12px;text-decoration:none;color:var(--ink2);}
+.work-actions a,.work-actions .work-source{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:12px;}
+.work-actions a{text-decoration:none;color:var(--ink2);}
 .work-actions a:hover{color:var(--gold);}
 .work-actions .work-source{color:var(--muted);}
 .work-card a:focus-visible,.work-view-all:focus-visible{outline:2px solid var(--gold);outline-offset:4px;}

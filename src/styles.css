@@ -645,6 +645,21 @@ button {
   min-width: 142px;
 }
 
+.registry-source-private {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 8px;
+  color: var(--body);
+  font-size: 13px;
+  text-align: center;
+}
+
+.registry-source-private svg { flex: none; }
+.registry-row--featured .registry-source-private { color: var(--canvas); }
+
 .registry-row--featured .action--secondary {
   color: var(--canvas);
   background: transparent;

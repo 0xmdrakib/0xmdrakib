@@ -48,6 +48,20 @@
 </p>
 
 <p>
+  <a href="https://vibefont.dev/">
+    <img src="./assets/readme/vibefont-project.png" alt="VibeFont — a reviewed font library with real previews, implementation guides, and access for AI agents" width="100%">
+  </a>
+</p>
+
+<p>
+  <a href="https://vibefont.dev/"><strong>Visit VibeFont ↗</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <span>Private repository</span>
+</p>
+
+<br>
+
+<p>
   <a href="https://nexoraswap.rakibhq.xyz">
     <img src="./assets/readme/nexoraswap-project.png" alt="NexoraSwap — cross-chain execution console" width="100%">
   </a>

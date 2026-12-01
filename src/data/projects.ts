@@ -1,4 +1,4 @@
-export type ProjectCategory = "Agent Infrastructure" | "Onchain" | "AI";
+export type ProjectCategory = "Agent Infrastructure" | "Typography" | "Onchain" | "AI";
 export type ProjectStatus = "Flagship" | "Live" | "In development";
 
 export interface Project {
@@ -10,16 +10,36 @@ export interface Project {
   tagline: string;
   description: string;
   value: string;
-  repoUrl: string;
+  repoUrl?: string;
   liveUrl: string;
   stack: string[];
   capabilities: string[];
   featured: boolean;
+  showOnPersonal?: boolean;
   accent: "acid" | "coral" | "cyan";
   image: string;
 }
 
 export const projects: Project[] = [
+  {
+    name: "VibeFont",
+    slug: "vibefont",
+    category: "Typography",
+    status: "Live",
+    index: "01",
+    tagline: "Find the right font. Know why it works.",
+    description:
+      "A reviewed font library with real previews, language coverage, and implementation guides. Designers, developers, and AI agents can find and download the right font files.",
+    value:
+      "VibeFont helps you choose a font with confidence and use it in a project, with guidance on where it fits, what it supports, and how to set it up.",
+    liveUrl: "https://vibefont.dev/",
+    stack: ["Next.js", "TypeScript", "MCP", "REST"],
+    capabilities: ["Real font previews", "Implementation guides", "REST and MCP access"],
+    featured: false,
+    showOnPersonal: true,
+    accent: "coral",
+    image: "/projects/vibefont-icon.png",
+  },
   {
     name: "NexoraSwap",
     slug: "nexoraswap",
@@ -41,6 +61,7 @@ export const projects: Project[] = [
       "Transparent fee detail",
     ],
     featured: false,
+    showOnPersonal: true,
     accent: "cyan",
     image: "/projects/nexoraswap-icon.png",
   },
@@ -65,6 +86,7 @@ export const projects: Project[] = [
       "Listen + translate",
     ],
     featured: false,
+    showOnPersonal: true,
     accent: "coral",
     image: "/projects/atlasassistant-icon.png",
   },

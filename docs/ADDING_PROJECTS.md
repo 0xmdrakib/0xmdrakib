@@ -40,3 +40,6 @@ public/projects/
 
 Use `featured: true` only for the current flagship. Keep project descriptions
 specific, outcome-focused, and short enough to scan in the registry.
+Use `showOnPersonal: true` for projects selected for the Personal showcase.
+Omit `repoUrl` for private repositories so the cards show a text label in
+place of a source link.
