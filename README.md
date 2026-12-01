@@ -55,8 +55,6 @@
 
 <p>
   <a href="https://vibefont.dev/"><strong>Visit VibeFont ↗</strong></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <span>Private repository</span>
 </p>
 
 <br>

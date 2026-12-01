@@ -18,6 +18,7 @@ export interface Project {
   showOnPersonal?: boolean;
   accent: "acid" | "coral" | "cyan";
   image: string;
+  socialCard?: string;
 }
 
 export const projects: Project[] = [
@@ -39,6 +40,7 @@ export const projects: Project[] = [
     showOnPersonal: true,
     accent: "coral",
     image: "/projects/vibefont-icon.png",
+    socialCard: "/projects/vibefont-social.jpg",
   },
   {
     name: "NexoraSwap",
@@ -64,6 +66,7 @@ export const projects: Project[] = [
     showOnPersonal: true,
     accent: "cyan",
     image: "/projects/nexoraswap-icon.png",
+    socialCard: "/projects/nexoraswap-social.jpg",
   },
   {
     name: "AtlasAssistant",
@@ -89,6 +92,7 @@ export const projects: Project[] = [
     showOnPersonal: true,
     accent: "coral",
     image: "/projects/atlasassistant-icon.png",
+    socialCard: "/projects/atlasassistant-social.jpg",
   },
 ];
 

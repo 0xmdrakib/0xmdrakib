@@ -29,6 +29,7 @@ that data automatically.
   featured: false,
   accent: "coral",
   image: "/projects/project-name.png",
+  socialCard: "/projects/project-name-social.jpg",
 }
 ```
 
@@ -38,8 +39,10 @@ Place the associated image in:
 public/projects/
 ```
 
+Use `image` for the square project icon. Use `socialCard` for a wide social
+preview in the HQ registry. HQ displays the icon when a social card is omitted.
+
 Use `featured: true` only for the current flagship. Keep project descriptions
 specific, outcome-focused, and short enough to scan in the registry.
 Use `showOnPersonal: true` for projects selected for the Personal showcase.
-Omit `repoUrl` for private repositories so the cards show a text label in
-place of a source link.
+Omit `repoUrl` for projects without a public source link.

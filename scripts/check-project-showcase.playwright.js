@@ -25,10 +25,15 @@ async (page) => {
   const results = [];
   const projectNames = ['VibeFont', 'NexoraSwap', 'AtlasAssistant'];
   const expectPrivateVibeFont = async (card, site) => {
-    expect(await card.getByText('Private repository', { exact: true }).isVisible(), `Private source label missing on ${site}`);
+    expect(await card.getByText('Private repository', { exact: true }).count() === 0, `Private source label appears on ${site}`);
     const links = await card.getByRole('link').evaluateAll(anchors => anchors.map(anchor => anchor.href));
     expect(links.length === (site === 'personal' ? 2 : 1) && links.every(url => url === 'https://vibefont.dev/'),
       `Unexpected link on the VibeFont card in ${site}`);
+    if (site === 'hq') {
+      const fillsRow = await card.locator('.registry-actions').evaluate(bar =>
+        Math.abs(bar.clientWidth - bar.firstElementChild.getBoundingClientRect().width) < 1);
+      expect(fillsRow, 'The lone project button leaves an empty source column');
+    }
   };
   for (const width of [319, 320, 360, 390, 420, 421, 524, 548, 700, 768, 900, 901, 937, 1024, 1105, 1180, 1181, 1304, 1440]) {
     await page.setViewportSize({ width, height: 884 });
@@ -133,6 +138,24 @@ async (page) => {
         await expectPrivateVibeFont(page.locator('.registry-row').first(), 'hq');
         expect(await page.getByRole('button', { name: 'Agent Infrastructure', exact: true }).count() === 0, 'Empty category still appears');
         if ([319, 390, 768, 937, 1304].includes(width)) {
+          await page.locator('.registry-preview img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
+          const registryCards = await page.locator('.registry-row').evaluateAll(cards => cards.map(card => {
+            const preview = card.querySelector('.registry-preview');
+            const image = preview.querySelector('img');
+            const details = card.querySelector('.registry-description').getBoundingClientRect();
+            const frame = preview.getBoundingClientRect();
+            const footer = card.querySelector('.registry-footer').getBoundingClientRect();
+            return {
+              preview: image.getAttribute('src'),
+              loaded: image.complete && image.naturalWidth > 0,
+              stacked: frame.bottom <= details.top + 1,
+              sideBySide: frame.right <= details.left + 1,
+              footerBelow: footer.top >= Math.max(frame.bottom, details.bottom) - 1,
+              overflows: [...card.querySelectorAll('*')].some(part => part.scrollWidth > part.clientWidth + 1),
+            };
+          }));
+          expect(registryCards.every((card, index) => card.loaded && card.preview === `/projects/${projectNames[index].toLowerCase()}-social.jpg` && card.footerBelow && !card.overflows && (width <= 800 ? card.stacked : card.sideBySide)),
+            `HQ cards have invalid images or layout at ${width}: ${JSON.stringify(registryCards)}`);
           await page.locator('.registry-tools').scrollIntoViewIfNeeded();
           await page.screenshot({ path: `output/playwright/work-registry-${width}.png` });
         }

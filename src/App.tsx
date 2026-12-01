@@ -5,7 +5,6 @@ import {
   Boxes,
   CircleDot,
   Github,
-  LockKeyhole,
   Search,
   Sparkles,
 } from "lucide-react";
@@ -117,65 +116,63 @@ function ProjectRow({ project }: { project: Project }) {
         project.featured ? "registry-row--featured" : ""
       }`}
     >
-      <div className="registry-index">
-        <span>{project.index}</span>
-        <i />
-      </div>
-      <div className="registry-title">
-        <div className="project-meta">
-          <span className="project-index-mobile">{project.index}</span>
-          <div className="project-status">
-            <span>{project.status}</span>
-            <span>{project.category}</span>
+      <div className="registry-card-body">
+        <div className={`registry-preview${project.socialCard ? "" : " registry-preview--icon"}`}>
+          <img
+            src={project.socialCard ?? project.image}
+            alt={project.socialCard ? `${project.name} social preview` : ""}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div className="registry-description">
+          <div className="registry-title">
+            <div className="project-meta">
+              <span className="project-index">{project.index}</span>
+              <span className="project-category">{project.category}</span>
+              <span className="project-status" data-status={project.status}>
+                {project.status}
+              </span>
+            </div>
+            <h3>{project.name}</h3>
+            <p>{project.tagline}</p>
           </div>
+          <p className="registry-summary">{project.description}</p>
+          <div className="registry-value">
+            <span>Why it matters</span>
+            <p>{project.value}</p>
+          </div>
+          <ul className="capability-list" aria-label={`${project.name} key capabilities`}>
+            {project.capabilities.slice(0, 3).map((capability) => (
+              <li key={capability}>{capability}</li>
+            ))}
+          </ul>
         </div>
-        <h3>{project.name}</h3>
-        <p>{project.tagline}</p>
       </div>
-      <div className="registry-description">
-        <p className="registry-summary">{project.description}</p>
-        <div className="registry-value">
-          <span>Why it matters</span>
-          <p>{project.value}</p>
-        </div>
-        <div
-          className="capability-list"
-          aria-label={`${project.name} key capabilities`}
-        >
-          {project.capabilities.slice(0, 3).map((capability) => (
-            <span key={capability}>{capability}</span>
-          ))}
-        </div>
-        <div
-          className="stack-list"
-          aria-label={`${project.name} technology stack`}
-        >
+      <div className="registry-footer">
+        <ul className="stack-list" aria-label={`${project.name} technology stack`}>
           {project.stack.slice(0, 4).map((item) => (
-            <span key={item}>{item}</span>
+            <li key={item}>{item}</li>
           ))}
-        </div>
-      </div>
-      <div className="registry-actions">
-        <ExternalAction
-          href={project.liveUrl}
-          variant="primary"
-          ariaLabel={`Open ${project.name} live website`}
-        >
-          Visit product
-        </ExternalAction>
-        {project.repoUrl ? (
+        </ul>
+        <div className="registry-actions">
           <ExternalAction
-            href={project.repoUrl}
-            variant="secondary"
-            ariaLabel={`Open ${project.name} GitHub repository`}
+            href={project.liveUrl}
+            variant="primary"
+            ariaLabel={`Open ${project.name} live website`}
           >
-            Source
+            Visit product
           </ExternalAction>
-        ) : (
-          <span className="registry-source-private">
-            <LockKeyhole size={15} aria-hidden="true" /> Private repository
-          </span>
-        )}
+          {project.repoUrl && (
+            <ExternalAction
+              href={project.repoUrl}
+              variant="secondary"
+              ariaLabel={`Open ${project.name} GitHub repository`}
+            >
+              Source
+            </ExternalAction>
+          )}
+        </div>
       </div>
     </article>
   );
