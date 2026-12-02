@@ -29,7 +29,7 @@ $colors = @{
 }
 
 $logoPath = Join-Path $repoRoot "public\brand\rakibhq-logo-512.png"
-$artworkPath = Join-Path $repoRoot "public\brand\rakibhq-hero-artwork-v2.png"
+$artworkPath = Join-Path $repoRoot "public\brand\rakibhq-hero-core.webp"
 $vibefontPath = Join-Path $repoRoot "public\projects\vibefont-icon.png"
 $nexoraPath = Join-Path $repoRoot "public\projects\nexoraswap-icon.png"
 $atlasPath = Join-Path $repoRoot "public\projects\atlasassistant-icon.png"
@@ -169,8 +169,26 @@ function Draw-ImageContain {
     [System.Drawing.Color]$EdgeColor = [System.Drawing.Color]::Empty
   )
 
-  $image = [System.Drawing.Image]::FromFile($Path)
+  $image = $null
+  $imageStream = $null
   try {
+    if ([System.IO.Path]::GetExtension($Path) -eq ".webp") {
+      # Decode with Windows Imaging Component and pass the pixels to GDI+ as PNG.
+      Add-Type -AssemblyName PresentationCore
+      $decoder = [System.Windows.Media.Imaging.BitmapDecoder]::Create(
+        [uri]$Path,
+        [System.Windows.Media.Imaging.BitmapCreateOptions]::PreservePixelFormat,
+        [System.Windows.Media.Imaging.BitmapCacheOption]::OnLoad
+      )
+      $encoder = [System.Windows.Media.Imaging.PngBitmapEncoder]::new()
+      $encoder.Frames.Add($decoder.Frames[0])
+      $imageStream = [System.IO.MemoryStream]::new()
+      $encoder.Save($imageStream)
+      $imageStream.Position = 0
+      $image = [System.Drawing.Image]::FromStream($imageStream)
+    } else {
+      $image = [System.Drawing.Image]::FromFile($Path)
+    }
     $sourceWidth = [float]($image.Width - ($SourceInset * 2))
     $sourceHeight = [float]($image.Height - ($SourceInset * 2))
     $scale = [Math]::Min($Rectangle.Width / $sourceWidth, $Rectangle.Height / $sourceHeight)
@@ -213,7 +231,8 @@ function Draw-ImageContain {
     }
   }
   finally {
-    $image.Dispose()
+    if ($image) { $image.Dispose() }
+    if ($imageStream) { $imageStream.Dispose() }
   }
 }
 

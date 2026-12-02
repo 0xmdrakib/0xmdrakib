@@ -44,7 +44,7 @@ updateHeader();
 // Warm the second view before it is selected; navigation never fetches HTML.
 void document.fonts.load('400 16px "Manrope Variable"').catch(() => undefined);
 void document.fonts.load('400 11px "IBM Plex Mono"').catch(() => undefined);
-const artwork = panels.hq.querySelector<HTMLImageElement>(".hero-artwork");
+const artwork = panels.hq.querySelector<HTMLImageElement>(".hero-artwork-core img");
 void artwork?.decode().catch(() => undefined);
 
 function updateMetadata(site: Site) {

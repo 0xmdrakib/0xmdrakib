@@ -164,15 +164,195 @@ button {
 }
 
 .hero-artwork {
+  --artwork-play-state: paused;
+  position: relative;
   grid-area: artwork;
   width: min(100%, 560px);
   aspect-ratio: 1;
   align-self: center;
   justify-self: end;
-  object-fit: contain;
-  pointer-events: none;
   transform: translateY(-16px);
+}
+
+.hero-artwork[data-motion-running] {
+  --artwork-play-state: running;
+}
+
+.hero-artwork-scene {
+  position: absolute;
+  inset: 0;
+  contain: paint;
+  pointer-events: none;
   user-select: none;
+}
+
+.hero-artwork-scene::before {
+  position: absolute;
+  inset: 4.3%;
+  content: "";
+  border-radius: 50%;
+  background: conic-gradient(from -35deg, #ddd7cc, #fffef9 12%, #b4aa9b 27%, #fffdf6 43%, #c5b09b 60%, #f8f5ef 77%, #afa69b 91%, #ddd7cc);
+  box-shadow: 0 1px 1px #56453228, 0 7px 14px -9px #5949385e;
+}
+
+.hero-artwork-dial {
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, transparent 86.6%, #a897804a 86.9%, #fffdf4 87.2%, transparent 87.6%),
+    radial-gradient(ellipse at 32% 22%, #fffcf4e6, transparent 59%),
+    radial-gradient(ellipse at 73% 84%, #e2d8ca, transparent 54%), #f4f1e9;
+  box-shadow: inset 0 1px 3px #7963482e, inset 0 -1px 1px #fffdf7;
+}
+
+.hero-artwork-dial::before,
+.hero-artwork-dial::after {
+  position: absolute;
+  inset: 1.6%;
+  content: "";
+  border-radius: 50%;
+}
+
+.hero-artwork-dial::before {
+  --dial-bezel: radial-gradient(closest-side, transparent 89.9%, #000 90.4% 93%, transparent 93.4%);
+  background: repeating-conic-gradient(from -0.65deg, #8b7462 0deg, #d6c3aa 0.55deg, #a5937c 1.3deg, transparent 1.3deg 30deg);
+  -webkit-mask-image: var(--dial-bezel);
+  mask-image: var(--dial-bezel);
+}
+
+.hero-artwork-dial::after {
+  --dial-ticks: radial-gradient(closest-side, transparent 95%, #000 95.4% 97.2%, transparent 97.6%);
+  background: repeating-conic-gradient(#82766682 0deg 0.38deg, transparent 0.38deg 3deg);
+  -webkit-mask-image: var(--dial-ticks);
+  mask-image: var(--dial-ticks);
+}
+
+.hero-artwork-orbits {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-artwork-shadow {
+  position: absolute;
+  inset: 73% 18% 10%;
+  background:
+    radial-gradient(ellipse at 49% 40%, #402a243d, #57413220 26%, transparent 57%),
+    radial-gradient(ellipse at 52% 54%, #b67f482c, transparent 68%);
+  animation: hq-shadow-float 6s ease-in-out infinite alternate;
+}
+
+.hero-artwork-core {
+  position: absolute;
+  top: 12%;
+  left: 14%;
+  width: 72%;
+  animation: hq-core-float 6s ease-in-out infinite alternate;
+}
+
+.hero-artwork-core img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* A soft reflection travels across the inset copper lid. */
+.hero-artwork-core::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  clip-path: polygon(21% 20.2%, 44.6% 7.7%, 76.9% 21.3%, 52.8% 33.6%);
+  background: linear-gradient(108deg, transparent 40%, #fff6dc66 49%, #fff9ee88 51%, transparent 61%) no-repeat;
+  background-size: 240% 100%;
+  animation: hq-lid-reflection 16s ease-in-out infinite;
+}
+
+.hero-artwork-core,
+.hero-artwork-core::after,
+.hero-artwork-shadow {
+  animation-play-state: var(--artwork-play-state);
+}
+
+@keyframes hq-lid-reflection {
+  0%, 36% { background-position: 100% center; opacity: 0; }
+  54% { opacity: 0.55; }
+  74%, 100% { background-position: 0% center; opacity: 0; }
+}
+
+.hero-artwork-toggle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  color: #645448;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.hero-projects a {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 5px 9px 5px 5px;
+  color: #36312a;
+  border: 1px solid #cfc6b7;
+  border-radius: 20px;
+  background: linear-gradient(#fffefb, #f5f1e9);
+  box-shadow: 0 2px 4px #45331e12;
+  font: 600 clamp(10px, 0.9vw, 12px)/1.2 "Manrope Variable", sans-serif;
+  text-decoration: none;
+}
+
+.hero-projects a::before {
+  position: absolute;
+  inset: -8px 0;
+  content: "";
+}
+
+.hero-projects a:first-child { top: 4.5%; left: 50%; transform: translate(-50%, -50%); }
+.hero-projects a:nth-child(2) { left: 0; bottom: 18%; }
+.hero-projects a:nth-child(3) { right: 0; bottom: 18%; }
+.hero-projects a:is(:hover, :focus-visible) {
+  border-color: #b57448;
+  color: #884015;
+  box-shadow: 0 2px 8px #613b1b22;
+}
+.hero-projects img { width: 19px; height: 19px; border-radius: 50%; object-fit: contain; }
+
+.hero-artwork-toggle::before {
+  position: absolute;
+  inset: 7px;
+  content: "";
+  background: #f9f7f2;
+  border: 1px solid #dcd3c8;
+  border-radius: 50%;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.hero-artwork-toggle:is(:hover, :focus-visible)::before {
+  background: #eee6da;
+  border-color: #bcae9d;
+}
+
+.hero-artwork-toggle svg {
+  position: relative;
+}
+
+@keyframes hq-core-float {
+  to { transform: translateY(-2.4%); }
+}
+
+@keyframes hq-shadow-float {
+  to { transform: scale(1.06); opacity: 0.7; }
 }
 
 .eyebrow {
@@ -1156,14 +1336,14 @@ button {
   }
 
   .hero-actions {
-    flex-wrap: nowrap;
     gap: 8px;
     margin-top: 28px;
   }
 
   .hero-actions .action {
-    padding-right: 13px;
-    padding-left: 13px;
+    gap: 8px;
+    padding-inline: 8px;
+    white-space: nowrap;
   }
 
   .section-heading {
@@ -1469,6 +1649,16 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-artwork-core::after { display: none; animation: none; }
+  .hero-artwork-core,
+  .hero-artwork-shadow {
+    animation: none;
+  }
+
+  .hero-artwork-toggle {
+    display: none;
+  }
+
   html {
     scroll-behavior: auto;
   }

@@ -2,15 +2,12 @@ Add-Type -AssemblyName System.Drawing
 
 $repoRoot = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 $sourcePath = "C:\Users\Md. Rakib\AppData\Local\Temp\Profile 1 (1).jpg"
-$heroSourcePath = "C:\Users\Md. Rakib\Downloads\all of my projects\RakibHQ Hero Concept\rakibhq-hero-concept-v1.png"
 $brandDir = Join-Path $repoRoot "public\brand"
 $assetsBrandDir = Join-Path $repoRoot "assets\brand"
 
 New-Item -ItemType Directory -Force -Path $brandDir, $assetsBrandDir | Out-Null
 Copy-Item -LiteralPath $sourcePath -Destination (Join-Path $brandDir "rakibhq-logo-master.jpg") -Force
 Copy-Item -LiteralPath $sourcePath -Destination (Join-Path $assetsBrandDir "rakibhq-logo-master.jpg") -Force
-$heroGeneratorPath = Join-Path $PSScriptRoot "generate-hero-artwork-assets.ps1"
-& $heroGeneratorPath -HeroSourcePath $heroSourcePath -BrandDirectory $brandDir | Out-Null
 
 function Export-SquarePng {
     param(

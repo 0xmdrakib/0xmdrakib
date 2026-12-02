@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { flushSync } from "react-dom";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -14,6 +15,7 @@ import {
   type Project,
   type ProjectFilter,
 } from "./data/projects";
+import { HeroArtwork } from "./HeroArtwork";
 
 function ExternalAction({
   href,
@@ -40,7 +42,7 @@ function ExternalAction({
   );
 }
 
-function Hero() {
+function Hero({ revealProject }: { revealProject: () => void }) {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="hero-inner page-shell">
@@ -52,16 +54,10 @@ function Hero() {
           </span>
         </div>
         <h1 id="hero-title">RakibHQ</h1>
-        <img
-          className="hero-artwork"
-          src="/brand/rakibhq-hero-artwork-v2.png"
-          alt=""
-          aria-hidden="true"
-        />
+        <HeroArtwork revealProject={revealProject} />
         <p className="hero-lede">
-          The product headquarters for autonomous agent infrastructure,
-          onchain execution, and AI-native tools built with clarity,
-          usefulness, and long-term ambition.
+          My independent product studio in Khulna. I build tools for choosing
+          type, comparing cross-chain swaps, and making sense of world news.
         </p>
         <div className="hero-actions">
           <a className="action action--primary" href="#ecosystem">
@@ -112,6 +108,8 @@ function SignalStrip() {
 function ProjectRow({ project }: { project: Project }) {
   return (
     <article
+      id={`project-${project.slug}`}
+      tabIndex={-1}
       className={`registry-row registry-row--${project.accent} ${
         project.featured ? "registry-row--featured" : ""
       }`}
@@ -178,10 +176,12 @@ function ProjectRow({ project }: { project: Project }) {
   );
 }
 
-function EcosystemRegistry() {
-  const [filter, setFilter] = useState<ProjectFilter>("All");
-  const [query, setQuery] = useState("");
-
+function EcosystemRegistry({ filter, setFilter, query, setQuery }: {
+  filter: ProjectFilter;
+  setFilter: (filter: ProjectFilter) => void;
+  query: string;
+  setQuery: (query: string) => void;
+}) {
   const filteredProjects = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
 
@@ -362,13 +362,22 @@ function Footer() {
 }
 
 export default function App() {
+  const [filter, setFilter] = useState<ProjectFilter>("All");
+  const [query, setQuery] = useState("");
+  function revealProject() {
+    // Make the target available before the site router handles the anchor.
+    flushSync(() => {
+      setFilter("All");
+      setQuery("");
+    });
+  }
 
   return (
     <>
       <main>
-        <Hero />
+        <Hero revealProject={revealProject} />
         <SignalStrip />
-        <EcosystemRegistry />
+        <EcosystemRegistry filter={filter} setFilter={setFilter} query={query} setQuery={setQuery} />
         <ProfileSection />
       </main>
       <Footer />
